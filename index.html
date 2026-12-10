@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הזמנת VIP ליום ההולדת 🎟️</title>
+    <!-- טעינת גופנים מודרניים בעברית -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        display: ['Rubik', 'sans-serif'],
+                    },
+                    colors: {
+                        stage: {
+                            950: '#090d16',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* עיצוב מותאם לכרטיס VIP ותנועות עדינות */
+        body {
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06) 0%, transparent 45%);
+        }
+
+        /* חיתוכי כרטיס קולנוע/הופעה */
+        .ticket-cutout {
+            position: relative;
+        }
+        .ticket-cutout::before,
+        .ticket-cutout::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background-color: #090d16;
+            border-radius: 9999px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .ticket-cutout::before {
+            right: -12px;
+            box-shadow: inset 2px 0 4px rgba(0,0,0,0.5);
+        }
+        .ticket-cutout::after {
+            left: -12px;
+            box-shadow: inset -2px 0 4px rgba(0,0,0,0.5);
+        }
+
+        /* קו תלישה מקווקו */
+        .ticket-perforation {
+            border-top: 2px dashed rgba(245, 158, 11, 0.3);
+        }
+
+        /* אנימציית ריחוף עדינה לאייקונים מוזיקליים */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* אנימציית קונפטי / תווים */
+        @keyframes fallFade {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-140px) scale(1.3) rotate(25deg);
+            }
+        }
+        .musical-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fallFade 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-gold-500 selection:text-stage-950">
+
+    <!-- הודעת טוסט (התראה עדינה במקום alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <div class="bg-slate-800 border border-gold-500/40 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <span id="toast-icon" class="text-xl">✨</span>
+            <span id="toast-msg" class="text-sm font-medium">הודעה הועתקה בהצלחה!</span>
+        </div>
+    </div>
+
+    <!-- תוכן ראשי -->
+    <main class="w-full max-w-2xl mx-auto px-4 pt-8 pb-16 sm:pt-12">
+        
+        <!-- תגית עליונה -->
+        <div class="flex justify-center mb-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-stage-800/80 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-medium tracking-wide shadow-lg">
+                <span>★</span>
+                <span>מהדורה מיוחדת לגיל 9</span>
+                <span>★</span>
+            </div>
+        </div>
+
+        <!-- כרטיס VIP ראשי -->
+        <section class="relative bg-gradient-to-b from-stage-800 to-stage-900 rounded-3xl border border-gold-500/30 shadow-[0_20px_60px_-15px_rgba(245,158,11,0.18)] overflow-hidden mb-10">
+            
+            <!-- פס זהב עליון -->
+            <div class="h-1.5 w-full bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-600"></div>
+
+            <!-- חלק עליון של הכרטיס -->
+            <div class="p-6 sm:p-10 relative">
+                
+                <!-- איורים עדינים ברקע: מפוח אקורדיון וקלרינט -->
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <p class="text-gold-400 font-medium text-sm sm:text-base mb-1">כרטיס פתוח לבחירה חופשית</p>
+                        <h1 class="font-display text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                            מזל טוב, <span id="nephew-name-display" class="text-transparent bg-clip-text bg-gradient-to-l from-gold-400 to-amber-200">אלוף</span>!
+                        </h1>
+                    </div>
+
+                    <!-- אייקון מוזיקלי מותאם (קלרינט ואקורדיון מינימליסטי) -->
+                    <div class="animate-float bg-stage-950/60 p-3.5 rounded-2xl border border-slate-700/70 shadow-inner shrink-0" title="לנגן המוכשר">
+                        <svg class="w-10 h-10 sm:w-12 sm:h-12 text-gold-400" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- קפלי אקורדיון מסוגננים -->
+                            <rect x="8" y="18" width="6" height="28" rx="2" stroke="currentColor" stroke-width="2.5"/>
+                            <path d="M14 20L20 17L26 20L32 17L38 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 44L20 47L26 44L32 47L38 44" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="20" y1="17" x2="20" y2="47" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.6"/>
+                            <line x1="26" y1="20" x2="26" y2="44" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.6"/>
+                            <line x1="32" y1="17" x2="32" y2="47" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.6"/>
+                            <rect x="38" y="18" width="6" height="28" rx="2" stroke="currentColor" stroke-width="2.5"/>
+                            <!-- קלרינט אלגנטי לצד האקורדיון -->
+                            <path d="M53 12L49 48" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M46 52L52 52.5L50 47L48 46.8L46 52Z" fill="#fbbf24"/>
+                            <circle cx="51.8" cy="22" r="1.3" fill="#0f172a"/>
+                            <circle cx="51.2" cy="28" r="1.3" fill="#0f172a"/>
+                            <circle cx="50.5" cy="34" r="1.3" fill="#0f172a"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- טקסט הברכה -->
+                <div class="space-y-3 text-slate-300 text-base sm:text-lg leading-relaxed">
+                    <p>
+                        לכבוד יום ההולדת ה-9 שלך (ובעיקר כי אתה כזה חד, סקרן, וכבר שולט גם באקורדיון וגם בקלרינט) — מגיעה לך מתנה שהיא לא סתם עוד קופסה.
+                    </p>
+                    <p class="text-white font-medium">
+                        המתנה שלך היא <span class="text-gold-400 underline decoration-gold-500/40 underline-offset-4">חוויה לבחירתך</span>: הופעה חיה, קונצרט מעניין, סרט טוב בקולנוע או כל אירוע אחר שבא לך.
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-400">
+                        התפקיד שלך: לחקור ולבחור מה מעניין אותך. התפקיד שלי: להזמין לנו כרטיסים.
+                    </p>
+                </div>
+            </div>
+
+            <!-- אזור חיתוך הכרטיס -->
+            <div class="ticket-cutout">
+                <div class="ticket-perforation mx-6"></div>
+            </div>
+
+            <!-- חלק תחתון של הכרטיס (פרטי VIP) -->
+            <div class="px-6 py-4 sm:px-10 bg-stage-950/40 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>סטטוס: <strong class="text-slate-200 font-medium">תקף למימוש מיידי</strong></span>
+                </div>
+                <div class="font-mono tracking-wider text-gold-500/80">
+                    PASS #09-MUSIC-VIP
+                </div>
+            </div>
+        </section>
+
+        <!-- שלב 1: חיפוש רעיונות בגוגל -->
+        <section class="bg-stage-800/60 backdrop-blur-sm rounded-3xl border border-slate-700/70 p-6 sm:p-8 mb-8 shadow-xl">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 font-display font-bold text-base border border-gold-500/30">1</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">שלב החקירה: מה בא לך לראות?</h2>
+            </div>
+            
+            <p class="text-slate-300 text-sm sm:text-base mb-5">
+                זה לא חייב להיות קשור למוזיקה, אבל לגמרי יכול להיות. אפשר לחפש כאן ישירות בגוגל כדי לקבל רעיונות:
+            </p>
+
+            <!-- כפתורי רעיונות מהירים -->
+            <div class="flex flex-wrap gap-2 mb-4">
+                <button type="button" onclick="quickSearch('קונצרטים לילדים ונוער')" class="px-3.5 py-2 rounded-xl bg-stage-900 hover:bg-stage-700 border border-slate-700 hover:border-gold-500/50 text-xs sm:text-sm text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+                    <span>🎼</span>
+                    <span>קונצרטים</span>
+                </button>
+                <button type="button" onclick="quickSearch('הופעות מוזיקה חיות')" class="px-3.5 py-2 rounded-xl bg-stage-900 hover:bg-stage-700 border border-slate-700 hover:border-gold-500/50 text-xs sm:text-sm text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+                    <span>🎷</span>
+                    <span>הופעות חיות</span>
+                </button>
+                <button type="button" onclick="quickSearch('סרטים חדשים בקולנוע')" class="px-3.5 py-2 rounded-xl bg-stage-900 hover:bg-stage-700 border border-slate-700 hover:border-gold-500/50 text-xs sm:text-sm text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+                    <span>🎬</span>
+                    <span>סרטים בקולנוע</span>
+                </button>
+                <button type="button" onclick="quickSearch('הצגות ומופעים מומלצים')" class="px-3.5 py-2 rounded-xl bg-stage-900 hover:bg-stage-700 border border-slate-700 hover:border-gold-500/50 text-xs sm:text-sm text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+                    <span>🎭</span>
+                    <span>הצגות ומופעים</span>
+                </button>
+            </div>
+
+            <!-- שורת חיפוש חופשית בגוגל -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <input 
+                    type="text" 
+                    id="google-search-input" 
+                    placeholder="הקלד כל רעיון שעולה לך בראש (למשל: מופע ג׳אז, סרט מדע בדיוני...)" 
+                    class="flex-1 bg-stage-950/80 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm sm:text-base outline-none transition"
+                    onkeydown="if(event.key === 'Enter') openGoogleSearch()"
+                >
+                <button 
+                    type="button" 
+                    onclick="openGoogleSearch()" 
+                    class="bg-slate-700 hover:bg-slate-600 active:scale-[0.99] text-white font-medium px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 shrink-0 border border-slate-600 cursor-pointer"
+                >
+                    <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <span>חפש בגוגל</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- שלב 2: נעילת הבחירה ושליחה לדוד -->
+        <section class="bg-stage-800/80 backdrop-blur-sm rounded-3xl border border-gold-500/30 p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-gold-500 text-stage-950 font-display font-bold text-base">2</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">מצאת משהו מגניב? שלח אליי!</h2>
+            </div>
+
+            <p class="text-slate-300 text-sm sm:text-base mb-6">
+                מלא את הפרטים של מה שבחרת, ולחץ על הכפתור למטה — זה יכין הודעה מוכנה ישירות לווטסאפ שלי.
+            </p>
+
+            <form id="choice-form" class="space-y-4" onsubmit="event.preventDefault(); sendToWhatsApp();">
+                
+                <!-- שדה 1: שם האירוע / הסרט -->
+                <div>
+                    <label for="event-name" class="block text-sm font-medium text-slate-200 mb-1.5">
+                        מה בחרת? <span class="text-gold-400">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="event-name" 
+                        required
+                        placeholder="למשל: הקונצרט של התזמורת / הסרט החדש / מופע..." 
+                        class="w-full bg-stage-950/90 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm sm:text-base outline-none transition"
+                    >
+                </div>
+
+                <!-- שדה 2: קישור מגוגל -->
+                <div>
+                    <label for="event-link" class="block text-sm font-medium text-slate-200 mb-1.5">
+                        קישור שמצאת בגוגל <span class="text-slate-500 font-normal">(אופציונלי - אפשר להדביק כאן)</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="event-link" 
+                        dir="ltr"
+                        placeholder="https://..." 
+                        class="w-full bg-stage-950/90 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-white placeholder-slate-600 text-sm sm:text-base outline-none transition text-left"
+                    >
+                </div>
+
+                <!-- שדה 3: הערה או תאריך מועדף -->
+                <div>
+                    <label for="event-notes" class="block text-sm font-medium text-slate-200 mb-1.5">
+                        מתי נוח לך או הערה נוספת? <span class="text-slate-500 font-normal">(אופציונלי)</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="event-notes" 
+                        placeholder="למשל: בסוף שבוע, או ביום חמישי בערב..." 
+                        class="w-full bg-stage-950/90 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm sm:text-base outline-none transition"
+                    >
+                </div>
+
+                <!-- כפתורי פעולה -->
+                <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                    <button 
+                        type="submit" 
+                        class="flex-1 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 active:scale-[0.99] text-slate-950 font-display font-bold text-base sm:text-lg py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2.5 cursor-pointer"
+                    >
+                        <!-- אייקון ווטסאפ -->
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>שליחה ישירה בווטסאפ</span>
+                    </button>
+
+                    <button 
+                        type="button" 
+                        onclick="copyChoiceText()" 
+                        class="bg-stage-900 hover:bg-stage-700 active:scale-[0.99] text-slate-200 font-medium text-sm sm:text-base py-3.5 px-5 rounded-2xl border border-slate-700 transition flex items-center justify-center gap-2 cursor-pointer"
+                        title="שימושי אם אתה גולש מהמחשב"
+                    >
+                        <span>📋</span>
+                        <span>העתק הודעה</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- פוטר + כפתור הגדרות נסתר לדוד (מוסתר אוטומטית כשהקישור כבר מוגדר) -->
+    <footer class="w-full py-6 px-4 text-center border-t border-slate-800/60 text-slate-500 text-xs">
+        <p class="mb-2">נוצר במיוחד ליום ההולדת ה-9 🎶</p>
+        <button 
+            id="uncle-setup-toggle" 
+            type="button" 
+            onclick="toggleSetupModal(true)" 
+            class="inline-flex items-center gap-1.5 text-slate-400 hover:text-gold-400 underline underline-offset-4 transition cursor-pointer"
+        >
+            <span>⚙️</span>
+            <span>הגדרות לדוד (התאמה אישית לפני שליחה לאחיין)</span>
+        </button>
+    </footer>
+
+    <!-- חלון הגדרות לדוד (Modal) -->
+    <div id="setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-stage-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+            <button 
+                type="button" 
+                onclick="toggleSetupModal(false)" 
+                class="absolute top-5 left-5 text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer"
+            >
+                ✕
+            </button>
+
+            <div class="flex items-center gap-2.5 text-gold-400 font-display font-bold text-lg mb-2">
+                <span>⚙️</span>
+                <h3>הכנת הקישור האישי לאחיין</h3>
+            </div>
+            <p class="text-slate-300 text-sm mb-5 leading-relaxed">
+                הזן כאן את השם שלו ואת מספר הטלפון שלך. המערכת תייצר עבורך קישור מיוחד — כשתשלח לו אותו, השם שלו יופיע בכותרת והודעת הווטסאפ תישלח ישירות אליך.
+            </p>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="setup-nephew-name" class="block text-xs font-medium text-slate-300 mb-1">שם האחיין</label>
+                    <input 
+                        type="text" 
+                        id="setup-nephew-name" 
+                        placeholder="למשל: יונתן" 
+                        class="w-full bg-stage-950 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-white text-sm outline-none"
+                    >
+                </div>
+
+                <div>
+                    <label for="setup-uncle-phone" class="block text-xs font-medium text-slate-300 mb-1">מספר הווטסאפ שלך (לקבלת הבחירה)</label>
+                    <input 
+                        type="tel" 
+                        id="setup-uncle-phone" 
+                        dir="ltr"
+                        placeholder="050-1234567" 
+                        class="w-full bg-stage-950 border border-slate-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-white text-sm outline-none text-left"
+                    >
+                    <p class="text-[11px] text-slate-500 mt-1">המספר נשמר רק בתוך הקישור עצמו, ללא שום שרת.</p>
+                </div>
+
+                <div class="pt-2 flex flex-col gap-2.5">
+                    <button 
+                        type="button" 
+                        onclick="generateAndCopyCustomLink()" 
+                        class="w-full bg-gold-500 hover:bg-gold-400 text-stage-950 font-bold text-sm py-3 px-4 rounded-xl transition cursor-pointer shadow-lg shadow-gold-500/20"
+                    >
+                        🔗 צור והעתק קישור מוכן לשליחה
+                    </button>
+                    <button 
+                        type="button" 
+                        onclick="previewCustomSettings()" 
+                        class="w-full bg-stage-800 hover:bg-stage-700 text-slate-200 font-medium text-xs py-2.5 px-4 rounded-xl border border-slate-700 transition cursor-pointer"
+                    >
+                        החל על הדף הנוכחי לתצוגה מקדימה
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // משתנים גלובליים לשמירת הגדרות מה-URL
+        let config = {
+            nephewName: 'אלוף',
+            unclePhone: ''
+        };
+
+        /**
+         * אתחול הדף וקריאת פרמטרים משורת הכתובת (URL Parameters)
+         * כך הדף עובד ללא שרת ומותאם אישית לכל קישור
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const nameParam = params.get('name');
+            const phoneParam = params.get('phone');
+
+            if (nameParam && nameParam.trim() !== '') {
+                config.nephewName = nameParam.trim();
+                document.getElementById('nephew-name-display').textContent = config.nephewName;
+                document.title = `הזמנת VIP ליום ההולדת של ${config.nephewName} 🎟️`;
+                document.getElementById('setup-nephew-name').value = config.nephewName;
+            }
+
+            if (phoneParam && phoneParam.trim() !== '') {
+                config.unclePhone = formatIsraeliPhoneToInternational(phoneParam.trim());
+                document.getElementById('setup-uncle-phone').value = phoneParam.trim();
+            }
+
+            // אם גם השם וגם הטלפון כבר הוגדרו בקישור, נסתיר בעדינות את כפתור ההגדרות כדי שהאחיין יראה חוויה נקייה
+            if (nameParam && phoneParam) {
+                const setupBtn = document.getElementById('uncle-setup-toggle');
+                if (setupBtn) setupBtn.classList.add('hidden');
+            }
+        });
+
+        /**
+         * המרת מספר טלפון ישראלי (למשל 050-1234567) לפורמט בינלאומי של ווטסאפ (972501234567)
+         */
+        function formatIsraeliPhoneToInternational(rawPhone) {
+            let digits = rawPhone.replace(/\D/g, '');
+            if (digits.startsWith('0')) {
+                digits = '972' + digits.substring(1);
+            }
+            return digits;
+        }
+
+        /**
+         * פתיחת חיפוש בגוגל בלשונית חדשה
+         */
+        function openGoogleSearch() {
+            const queryInput = document.getElementById('google-search-input');
+            const query = queryInput.value.trim();
+            if (!query) {
+                showToast('כתוב קודם מה בא לך לחפש 😊', '🔍');
+                queryInput.focus();
+                return;
+            }
+            const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            window.open(googleUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * לחיצה על תגית רעיון מהירה - ממלאת את השדה ופותחת חיפוש בגוגל
+         */
+        function quickSearch(term) {
+            const queryInput = document.getElementById('google-search-input');
+            queryInput.value = term;
+            openGoogleSearch();
+        }
+
+        /**
+         * בניית טקסט ההודעה המעוצב עבור הווטסאפ
+         */
+        function buildChoiceMessage() {
+            const eventName = document.getElementById('event-name').value.trim();
+            const eventLink = document.getElementById('event-link').value.trim();
+            const eventNotes = document.getElementById('event-notes').value.trim();
+
+            if (!eventName) {
+                return null;
+            }
+
+            let lines = [
+                `היי! 🎉 בחרתי את מתנת יום ההולדת שלי:`,
+                ``,
+                `🎟️ *הבחירה שלי:* ${eventName}`
+            ];
+
+            if (eventLink) {
+                lines.push(`🔗 *קישור:* ${eventLink}`);
+            }
+
+            if (eventNotes) {
+                lines.push(`📝 *הערה / מתי נוח:* ${eventNotes}`);
+            }
+
+            lines.push(``);
+            lines.push(`מתי מזמינים כרטיסים? 😄🎶`);
+
+            return lines.join('\n');
+        }
+
+        /**
+         * שליחה ישירה לווטסאפ + אפקט חגיגי
+         */
+        function sendToWhatsApp() {
+            const message = buildChoiceMessage();
+            if (!message) {
+                showToast('ספר קודם מה בחרת בשדה הראשון 🎟️', '✍️');
+                document.getElementById('event-name').focus();
+                return;
+            }
+
+            triggerCelebrationBurst();
+
+            const encodedText = encodeURIComponent(message);
+            // אם הוגדר מספר טלפון של הדוד, פותח צ'אט ישיר איתו. אחרת פותח בחירת איש קשר בווטסאפ.
+            const waUrl = config.unclePhone 
+                ? `https://wa.me/${config.unclePhone}?text=${encodedText}`
+                : `https://wa.me/?text=${encodedText}`;
+
+            setTimeout(() => {
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            }, 400);
+        }
+
+        /**
+         * העתקת הבחירה ללוח (Clipboard) עבור מי שגולש ממחשב ללא ווטסאפ
+         */
+        function copyChoiceText() {
+            const message = buildChoiceMessage();
+            if (!message) {
+                showToast('ספר קודם מה בחרת בשדה הראשון 🎟️', '✍️');
+                document.getElementById('event-name').focus();
+                return;
+            }
+
+            copyStringToClipboard(message);
+            triggerCelebrationBurst();
+            showToast('ההודעה הועתקה! עכשיו אפשר להדביק ולשלוח בווטסאפ', '📋');
+        }
+
+        /**
+         * פונקציית עזר תואמת iFrame להעתקה ללוח
+         */
+        function copyStringToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        /**
+         * פתיחה/סגירה של חלון ההגדרות לדוד
+         */
+        function toggleSetupModal(show) {
+            const modal = document.getElementById('setup-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        /**
+         * יצירת קישור מותאם אישית עם פרמטרים והעתקתו ללוח
+         */
+        function generateAndCopyCustomLink() {
+            const nameVal = document.getElementById('setup-nephew-name').value.trim();
+            const phoneVal = document.getElementById('setup-uncle-phone').value.trim();
+
+            const url = new URL(window.location.href.split('?')[0]);
+            if (nameVal) url.searchParams.set('name', nameVal);
+            if (phoneVal) url.searchParams.set('phone', phoneVal);
+
+            copyStringToClipboard(url.toString());
+            previewCustomSettings();
+            toggleSetupModal(false);
+            showToast('הקישור האישי הועתק! שלח אותו לאחיין בווטסאפ 🚀', '🔗');
+        }
+
+        /**
+         * החלת ההגדרות על הדף הנוכחי לתצוגה מקדימה מיידית
+         */
+        function previewCustomSettings() {
+            const nameVal = document.getElementById('setup-nephew-name').value.trim();
+            const phoneVal = document.getElementById('setup-uncle-phone').value.trim();
+
+            if (nameVal) {
+                config.nephewName = nameVal;
+                document.getElementById('nephew-name-display').textContent = nameVal;
+            }
+            if (phoneVal) {
+                config.unclePhone = formatIsraeliPhoneToInternational(phoneVal);
+            }
+        }
+
+        /**
+         * הצגת הודעת טוסט מעוצבת בתחתית המסך
+         */
+        let toastTimeout;
+        function showToast(msg, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        /**
+         * אפקט חגיגי של תווים מוזיקליים ונצנצים בעת שליחה
+         */
+        function triggerCelebrationBurst() {
+            const symbols = ['🎵', '🎶', '🎷', '✨', '🎟️', '🎼'];
+            for (let i = 0; i < 18; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'musical-particle text-2xl';
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                const startX = (window.innerWidth * 0.2) + (Math.random() * window.innerWidth * 0.6);
+                const startY = window.innerHeight * 0.75;
+                
+                particle.style.left = `${startX}px`;
+                particle.style.top = `${startY}px`;
+                particle.style.animationDelay = `${Math.random() * 0.3}s`;
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 2200);
+            }
+        }
+    </script>
+</body>
+</html>
